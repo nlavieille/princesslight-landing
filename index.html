@@ -467,7 +467,7 @@
               </div>
               <div class="">
                 <label class="block text-xs text-neutral-400 mb-1">Business email</label>
-                <input type="email" name="businessEmail" required="" placeholder="jane@company.com" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600">
+                <input type="email" name="email" required="" placeholder="jane@company.com" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600">
               </div>
               <div class="">
                 <label class="block text-xs text-neutral-400 mb-1">Company</label>
@@ -475,7 +475,7 @@
               </div>
               <div class="">
                 <label class="block text-xs text-neutral-400 mb-1">Phone</label>
-                <input type="tel" name="phoneNumber" placeholder="(555) 123‑4567" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600">
+                <input type="tel" name="phone" placeholder="(555) 123‑4567" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600">
               </div>
               <div class="">
                 <label class="block text-xs text-neutral-400 mb-1">Preferred date</label>
@@ -561,7 +561,7 @@
               </div>
               <div>
                 <label class="block text-xs text-neutral-400 mb-1">Email</label>
-                <input type="email" name="businessEmail" required="" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600" placeholder="john@company.com">
+                <input type="email" name="email" required="" class="w-full rounded-md bg-neutral-950 border border-neutral-800 px-3 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-600" placeholder="john@company.com">
               </div>
             </div>
             <div>
@@ -620,7 +620,7 @@
 
         forms.forEach(form => form.addEventListener('submit', (e) => {
           e.preventDefault();
-          alert('Thanks! We’ll email you a calendar link to pick a time.');
+          alert('Thanks for your interest! We’ll contact you soon to schedule your demo session.');
           modal?.classList.add('hidden');
           form.reset();
         }));
