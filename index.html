@@ -623,12 +623,27 @@
           .map(id => document.getElementById(id))
           .filter(Boolean);
 
-        forms.forEach(form => form.addEventListener('submit', (e) => {
-          // e.preventDefault();
-          // alert('Thanks for your interest! We’ll contact you soon to schedule your demo session.');
-          modal?.classList.add('hidden');
-          // form.reset();
-        }));
+		forms.forEach(form => form.addEventListener('submit', async (e) => {
+		  e.preventDefault(); // prevent full page reload
+		
+		  try {
+		    const res = await fetch(form.action, {
+		      method: 'POST',
+		      body: new FormData(form),
+		      headers: { 'Accept': 'application/json' } // important for Formspree
+		    });
+		
+		    if (res.ok) {
+		      modal?.classList.add('hidden'); // close modal if open
+		      window.location.href = 'https://princesslight.com/thanks.html'; // 👈 redirect to your own page
+		    } else {
+		      const err = await res.json().catch(() => ({}));
+		      alert(err?.errors?.[0]?.message || 'Something went wrong. Please try again.');
+		    }
+		  } catch {
+		    alert('Network error. Please try again.');
+		  }
+		}));
       });
     </script>
   
