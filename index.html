@@ -622,10 +622,10 @@
           .filter(Boolean);
 
         forms.forEach(form => form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          alert('Thanks for your interest! We’ll contact you soon to schedule your demo session.');
+          // e.preventDefault();
+          // alert('Thanks for your interest! We’ll contact you soon to schedule your demo session.');
           modal?.classList.add('hidden');
-          form.reset();
+          // form.reset();
         }));
       });
     </script>
