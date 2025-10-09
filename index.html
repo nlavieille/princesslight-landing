@@ -598,53 +598,53 @@
       </div>
     </div>
 
-    <script>
-      // Initialize icons with 1.5 stroke width
-      document.addEventListener('DOMContentLoaded', () => {
-        lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
-        const year = document.getElementById('year');
-        if (year) year.textContent = new Date().getFullYear();
+	<script>
+	  document.addEventListener('DOMContentLoaded', () => {
+	    // 1) Don’t let a missing icon lib kill the rest of the script
+	    try { window.lucide?.createIcons?.({ attrs: { 'stroke-width': 1.5 } }); } catch {}
+	
+	    // Year stamp (safe)
+	    const year = document.getElementById('year');
+	    if (year) year.textContent = new Date().getFullYear();
+	
+	    // Modal open/close (safe)
+	    const openButtons = document.querySelectorAll('[data-open-modal="demo"]');
+	    const closeButtons = document.querySelectorAll('[data-close-modal="demo"]');
+	    const modal = document.getElementById('demo-modal');
+	    openButtons.forEach(btn => btn.addEventListener('click', () => modal?.classList.remove('hidden')));
+	    closeButtons.forEach(btn => btn.addEventListener('click', () => modal?.classList.add('hidden')));
+	    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+	
+	    // 2) Attach AJAX submit + redirect to BOTH forms
+	    const forms = ['demo-inline-form','demo-modal-form']
+	      .map(id => document.getElementById(id))
+	      .filter(Boolean);
+	
+	    forms.forEach((form) => {
+	      form.addEventListener('submit', async (e) => {
+	        e.preventDefault(); // stop native nav to formspree.io/thanks
+	        try {
+	          const res = await fetch(form.action, {
+	            method: form.method || 'POST',
+	            body: new FormData(form),
+	            headers: { 'Accept': 'application/json' } // keep default Content-Type
+	          });
+	
+	          if (res.ok) {
+	            modal?.classList.add('hidden');
+	            // 👇 your custom thank-you page
+	            window.location.href = 'https://princesslight.com/thanks.html';
+	          } else {
+	            const err = await res.json().catch(() => ({}));
+	            alert(err?.errors?.[0]?.message || 'Submission failed. Please try again.');
+	          }
+	        } catch (err) {
+	          console.error(err);
+	          alert('Network error. Please try again.');
+	        }
+	      }, { passive: false });
+	    });
+	  });
+	</script>
 
-        const openButtons = document.querySelectorAll('[data-open-modal="demo"]');
-        const closeButtons = document.querySelectorAll('[data-close-modal="demo"]');
-        const modal = document.getElementById('demo-modal');
-
-        openButtons.forEach(btn => btn.addEventListener('click', () => {
-          modal.classList.remove('hidden');
-        }));
-        closeButtons.forEach(btn => btn.addEventListener('click', () => {
-          modal.classList.add('hidden');
-        }));
-        modal?.addEventListener('click', (e) => {
-          if (e.target === modal) modal.classList.add('hidden');
-        });
-
-        const forms = ['demo-inline-form','demo-modal-form']
-          .map(id => document.getElementById(id))
-          .filter(Boolean);
-
-		forms.forEach(form => form.addEventListener('submit', async (e) => {
-		  e.preventDefault(); // prevent full page reload
-		
-		  try {
-		    const res = await fetch(form.action, {
-		      method: 'POST',
-		      body: new FormData(form),
-		      headers: { 'Accept': 'application/json' } // important for Formspree
-		    });
-		
-		    if (res.ok) {
-		      modal?.classList.add('hidden'); // close modal if open
-		      window.location.href = 'https://princesslight.com/thanks.html'; // 👈 redirect to your own page
-		    } else {
-		      const err = await res.json().catch(() => ({}));
-		      alert(err?.errors?.[0]?.message || 'Something went wrong. Please try again.');
-		    }
-		  } catch {
-		    alert('Network error. Please try again.');
-		  }
-		}));
-      });
-    </script>
-  
 </body></html>
